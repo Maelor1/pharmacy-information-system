@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample data. The wholesaler lists several IDs and puts the GTIN next to its own product code. -->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>AND2026000001208</cbc:ID>
+  <cbc:IssueDate>2026-12-26</cbc:IssueDate>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PartyIdentification><cbc:ID schemeID="MERSISNO">0333333333300001</cbc:ID></cac:PartyIdentification>
+      <cac:PartyIdentification><cbc:ID schemeID="VKN">3333333333</cbc:ID></cac:PartyIdentification>
+      <cac:PartyName><cbc:Name>Anadolu Örnek İlaç Dağıtım</cbc:Name></cac:PartyName>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">1</cbc:InvoicedQuantity>
+    <cac:Item>
+      <cbc:Name>Ritalin 10 mg</cbc:Name>
+      <cac:SellersItemIdentification><cbc:ID>AND-7741</cbc:ID></cac:SellersItemIdentification>
+      <cac:AdditionalItemIdentification><cbc:ID schemeID="GTIN">08699504010312</cbc:ID></cac:AdditionalItemIdentification>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="TRY">94.10</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">20</cbc:InvoicedQuantity>
+    <cac:Item>
+      <cbc:Name>Euthyrox 100 mcg</cbc:Name>
+      <cac:SellersItemIdentification><cbc:ID>AND-1190</cbc:ID></cac:SellersItemIdentification>
+      <cac:AdditionalItemIdentification><cbc:ID schemeID="GTIN">08699541010554</cbc:ID></cac:AdditionalItemIdentification>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="TRY">61.35</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

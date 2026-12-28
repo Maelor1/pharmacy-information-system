@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample data. One line only, other namespace prefixes, and a 13-digit barcode instead of the 14-digit GTIN. -->
+<inv:Invoice xmlns:inv="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+             xmlns:a="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+             xmlns:b="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <b:ID>MND2026000000052</b:ID>
+  <b:IssueDate>2026-12-27</b:IssueDate>
+  <a:AccountingSupplierParty>
+    <a:Party>
+      <a:PartyIdentification><b:ID schemeID="VKN">2222222222</b:ID></a:PartyIdentification>
+      <a:PartyName><b:Name>Menderes Örnek Ecza &amp; Medikal</b:Name></a:PartyName>
+    </a:Party>
+  </a:AccountingSupplierParty>
+  <a:InvoiceLine>
+    <b:ID>1</b:ID>
+    <b:InvoicedQuantity unitCode="C62">5</b:InvoicedQuantity>
+    <a:Item>
+      <b:Name>Prevenar 13</b:Name>
+      <a:StandardItemIdentification><b:ID>8699532961147</b:ID></a:StandardItemIdentification>
+    </a:Item>
+    <a:Price><b:PriceAmount currencyID="TRY">1290</b:PriceAmount></a:Price>
+  </a:InvoiceLine>
+</inv:Invoice>

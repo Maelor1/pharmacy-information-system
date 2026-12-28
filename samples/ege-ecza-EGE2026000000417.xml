@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample data. The wholesaler and its tax number are made up. -->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>EGE2026000000417</cbc:ID>
+  <cbc:IssueDate>2026-12-28</cbc:IssueDate>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PartyIdentification><cbc:ID schemeID="VKN">1111111111</cbc:ID></cac:PartyIdentification>
+      <cac:PartyName><cbc:Name>Ege Örnek Ecza Deposu</cbc:Name></cac:PartyName>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">3</cbc:InvoicedQuantity>
+    <cac:Item>
+      <cbc:Name>Vaxigrip Tetra 0.5 mL</cbc:Name>
+      <cac:StandardItemIdentification><cbc:ID schemeID="GTIN">08699546960125</cbc:ID></cac:StandardItemIdentification>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="TRY">412.50</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">10</cbc:InvoicedQuantity>
+    <cac:Item>
+      <cbc:Name>Pulmicort Nebules 0.5 mg/mL</cbc:Name>
+      <cac:StandardItemIdentification><cbc:ID schemeID="GTIN">08699786540088</cbc:ID></cac:StandardItemIdentification>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="TRY">186.90</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>3</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="C62">2</cbc:InvoicedQuantity>
+    <cac:Item>
+      <cbc:Name>Ritalin 10 mg (30 Tablets), new package</cbc:Name>
+      <cac:StandardItemIdentification><cbc:ID schemeID="GTIN">08699504019995</cbc:ID></cac:StandardItemIdentification>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="TRY">95.00</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>
