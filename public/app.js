@@ -1,4 +1,5 @@
 import { $, api, badge, formatDate, html, notify, riskBadge, show, table, typeBadge } from './ui.js';
+import { openDeliveries, openProposals } from './deliveries.js';
 
 const SESSION_MS = 15 * 60 * 1000;
 const STOCK_KINDS = { AVAILABLE: ['AVAILABLE', 'ok'], LOW: ['LOW STOCK', 'warn'], OUT_OF_STOCK: ['OUT OF STOCK', 'bad'] };
@@ -12,6 +13,8 @@ const canManageWaitingList = () => account.role !== 'TECHNICIAN';
 
 const TABS = {
   waiting: { title: 'Waiting List', open: openWaitingList },
+  deliveries: { title: 'Goods Receipt', open: () => openDeliveries(view, guard, drawTabs) },
+  proposals: { title: 'Proposals', open: () => openProposals(view) },
   stock: { title: 'Depots & Stock', open: openStock },
   staff: { title: 'Staff Accounts', open: openStaff, allowed: () => account.role === 'OWNER' },
 };
@@ -24,8 +27,8 @@ async function openTab(name) {
 }
 
 async function drawTabs() {
-  const waiting = (await api('GET', 'requests')).length;
-  const counts = { waiting };
+  const [requests, proposals] = await Promise.all([api('GET', 'requests'), api('GET', 'proposals')]);
+  const counts = { waiting: requests.length, proposals: proposals.reduce((sum, p) => sum + p.proposed.length, 0) };
   show($('#tabs'), Object.entries(TABS).filter(([, tab]) => tab.allowed?.() ?? true).map(([name, tab]) => html`
     <button data-tab="${name}" ${name === currentTab ? html`aria-current="page"` : ''}>${tab.title}
       ${counts[name] ? html`<span class="count">${counts[name]}</span>` : ''}</button>`));
