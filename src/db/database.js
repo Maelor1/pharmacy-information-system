@@ -46,6 +46,24 @@ CREATE TABLE IF NOT EXISTS requests (
   status TEXT NOT NULL CHECK (status IN ('WAITING','RESERVED','COLLECTED','CANCELLED')),
   request_date TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS wholesalers (
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL, tax_number TEXT NOT NULL UNIQUE
+);
+-- An invoice with confirmed = 0 is only a preview; it has not touched the stock.
+CREATE TABLE IF NOT EXISTS purchase_invoices (
+  id INTEGER PRIMARY KEY, wholesaler_id INTEGER NOT NULL REFERENCES wholesalers(id),
+  pharmacy_id INTEGER NOT NULL REFERENCES pharmacies(id),
+  invoice_number TEXT NOT NULL, issue_date TEXT NOT NULL,
+  confirmed INTEGER NOT NULL DEFAULT 0 CHECK (confirmed IN (0,1))
+);
+CREATE UNIQUE INDEX IF NOT EXISTS one_import_per_invoice -- BR-4
+  ON purchase_invoices (wholesaler_id, invoice_number) WHERE confirmed = 1;
+CREATE TABLE IF NOT EXISTS invoice_lines (
+  id INTEGER PRIMARY KEY, invoice_id INTEGER NOT NULL REFERENCES purchase_invoices(id) ON DELETE CASCADE,
+  line_number INTEGER NOT NULL, gtin TEXT NOT NULL, product_name TEXT NOT NULL,
+  quantity INTEGER NOT NULL CHECK (quantity > 0), unit_price_kurus INTEGER NOT NULL,
+  drug_id INTEGER REFERENCES drugs(id) -- NULL while the GTIN is unknown
+);
 `;
 
 export function openDatabase(path = ':memory:') {

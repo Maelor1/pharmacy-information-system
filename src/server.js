@@ -19,7 +19,7 @@ const PUBLIC_FILES = {
 export function createServer(db, now = () => new Date()) {
   const auth = new AuthService(db, now);
   const waitingList = new WaitingListService(db, now);
-  const stock = new StockService(db);
+  const stock = new StockService(db, waitingList);
 
   // Every route below needs a valid session. Services check the role themselves.
   const routes = [
@@ -38,6 +38,12 @@ export function createServer(db, now = () => new Date()) {
     ['POST', '/api/requests', ({ actor, body }) => waitingList.recordWaitingRequest(actor, body)],
     ['POST', '/api/requests/:id/hand-over', ({ actor, id }) => waitingList.handOver(actor, id)],
     ['POST', '/api/requests/:id/cancel', ({ actor, id }) => waitingList.cancelRequest(actor, id)],
+    ['GET', '/api/proposals', () => waitingList.generateProposals()],
+    ['GET', '/api/invoices', () => stock.listImportedInvoices()],
+    ['POST', '/api/invoices/preview', ({ actor, body }) => stock.previewInvoice(actor, body.xml)],
+    ['POST', '/api/invoices/:id/confirm', ({ actor, id }) => stock.confirmInvoiceImport(actor, id)],
+    ['DELETE', '/api/invoices/:id', ({ actor, id }) => stock.cancelInvoicePreview(actor, id)],
+    ['POST', '/api/invoice-lines/:id/match', ({ actor, id, body }) => stock.matchInvoiceLine(actor, id, body.drugId)],
   ].map(([method, path, handler]) => ({
     method, handler, pattern: new RegExp(`^${path.replace(':id', '(\\d+)')}$`),
   }));

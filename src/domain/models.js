@@ -104,6 +104,31 @@ export class Request {
   }
 }
 
+/** The requests of one drug that its free stock can serve now (US-09). Proposing reserves nothing. */
+export class AllocationProposal {
+  constructor(drugId, freeStock, proposed, waiting) {
+    Object.assign(this, { drugId, freeStock, proposed, waiting });
+  }
+
+  /**
+   * Walks the queue in BR-1 order and stops at the first request that cannot be served in full,
+   * so nobody is overtaken because they asked for more boxes. A request is served from one depot.
+   */
+  static forDrug(drugId, requests, stockItems) {
+    const free = stockItems.map((item) => item.getFreeQuantity());
+    const queue = [...requests].sort(Request.compareByPriorityBR1);
+    let served = 0;
+    for (const request of queue) {
+      const depot = free.findIndex((units) => units >= request.quantity);
+      if (depot === -1) break;
+      free[depot] -= request.quantity;
+      served += 1;
+    }
+    const total = stockItems.reduce((sum, item) => sum + item.getFreeQuantity(), 0);
+    return new AllocationProposal(drugId, total, queue.slice(0, served), queue.slice(served));
+  }
+}
+
 export function positiveInteger(value, label) {
   if (!Number.isInteger(value) || value < 1) throw badRequest(`${label} must be a whole number of at least 1`);
   return value;

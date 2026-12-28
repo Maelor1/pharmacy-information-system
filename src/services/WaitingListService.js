@@ -1,4 +1,4 @@
-import { Patient, Request, RequestStatus, StockItem, positiveInteger, requiredText } from '../domain/models.js';
+import { AllocationProposal, Patient, Request, RequestStatus, StockItem, positiveInteger, requiredText } from '../domain/models.js';
 import { transaction } from '../db/database.js';
 import { badRequest, conflict, forbidden, notFound } from '../domain/errors.js';
 
@@ -51,6 +51,13 @@ export class WaitingListService {
       ranks.set(request.drugId, request.queueRank);
     }
     return requests;
+  }
+
+  /** One proposal per drug that has waiting requests. It is worked out fresh each time, so it is never outdated. */
+  generateProposals() {
+    const requests = this.listWaitingRequests();
+    return [...new Set(requests.map((request) => request.drugId))].map((drugId) => AllocationProposal.forDrug(
+      drugId, requests.filter((request) => request.drugId === drugId), this.#stockItemsOf(drugId)));
   }
 
   /** The patient is at the counter and takes the units straight from free stock. */
