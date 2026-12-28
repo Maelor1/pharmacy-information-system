@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS staff_accounts (
   id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, full_name TEXT NOT NULL,
   password_hash TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('OWNER','PHARMACIST','TECHNICIAN')),
-  active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL
+  active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL,
+  pharmacy_id INTEGER NOT NULL DEFAULT 1 REFERENCES pharmacies(id)
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY, staff_id INTEGER NOT NULL REFERENCES staff_accounts(id),
